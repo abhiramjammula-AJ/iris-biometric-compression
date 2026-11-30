@@ -60,14 +60,14 @@ The tool runs as an interactive menu: analyse, compress, decompress, compare two
 
 Measured on the 540 iris codes in [`data/Iris_binary.xlsx`](data/Iris_binary.xlsx) (10,240 bits each):
 
-| Measure | Value |
-| --- | --- |
-| Original `.mat` file | 5,529,800 bytes |
-| Compressed `.npz` file | 14,645 bytes |
-| Compression ratio | **377.6 : 1** |
-| Decompressed vs. original | Identical (lossless) |
+| Stage | Size | Reduction |
+| --- | --- | --- |
+| Original `.mat` file | 5,529,800 bytes (5.5 MB) | – |
+| **Huffman coding alone** | 691,200 bytes (0.69 MB) | **87.5% smaller (8:1)** |
+| Final `.npz` file (Huffman + NumPy's built-in zip compression) | 14,645 bytes | 99.7% smaller (377.6:1) |
+| Decompressed vs. original | Identical (lossless) | |
 
-Each value in an iris code is a 0 or 1, so Huffman coding stores it in 1 bit instead of 8, an 8:1 reduction. The `.npz` container then compresses the long runs of identical bits much further.
+Each value in an iris code is a 0 or 1, so Huffman coding stores it in 1 bit instead of 8: that is the 8:1 (87.5%) reduction. Most of the overall 377.6:1 comes from the `.npz` file's built-in zip (DEFLATE) compression, which shrinks the long runs of identical bits much further.
 
 ## Project report
 
